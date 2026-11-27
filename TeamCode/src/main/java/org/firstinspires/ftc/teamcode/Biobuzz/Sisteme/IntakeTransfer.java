@@ -41,7 +41,7 @@ public class IntakeTransfer {
     public IntakeTransfer(HardwareMap hardwareMap){
         motorIntake = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class, "MINT"));
         motorTransfer = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class, "MTR"));
-        rampaLeft = new CachingServo(hardwareMap.get(Servo.class, "RampaLeft"));
+        rampaLeft = new CachingServo(hardwareMap.get(Servo.class, "Rampa"));
 
         motorIntake.setDirection(CachingDcMotorEx.Direction.REVERSE);
         motorTransfer.setDirection(CachingDcMotorEx.Direction.FORWARD);

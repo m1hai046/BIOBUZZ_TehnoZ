@@ -1,10 +1,10 @@
 package org.firstinspires.ftc.teamcode.Biobuzz.Auto.ivy;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -12,7 +12,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
-import static com.pedropathing.ivy.pedro.PedroCommands.*;
 
 import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Shooter.Shooter;
@@ -20,12 +19,14 @@ import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Turret.Turret;
 import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Turret.TurretConstants;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class A2_solo_ivy {
+@Configurable
+public class ivy_paths {
 
-    public static Follower follower;
-    public static Turret turret;
-    public static IntakeTransfer intakeTransfer;
-    public static Shooter shooter;
+    public static Follower paths_follower;
+    public static Turret paths_turret;
+    public static IntakeTransfer paths_intakeTransfer;
+    public static Shooter paths_shooter;
+    public static ElapsedTime paths_pathTimer;
 
 
     public static Pose startPose,
@@ -47,11 +48,12 @@ public class A2_solo_ivy {
             park,
             parkControl1;
 
-    public static void initPathsAutoSolo(HardwareMap h){
-        follower = Constants.create(h);
-        intakeTransfer =  new IntakeTransfer(h);
-        shooter =  new Shooter(h);
-        turret = new Turret(h);
+    public static void initPathsAutoSolo(Follower follower, ElapsedTime pathTimer, IntakeTransfer  intakeTransfer, Shooter  shooter, Turret turret){
+        paths_follower = follower;
+        paths_pathTimer = pathTimer;
+        paths_intakeTransfer =  intakeTransfer;
+        paths_shooter =  shooter;
+        paths_turret = turret;
     }
 
     public static void buildPoses() {
@@ -112,9 +114,9 @@ public class A2_solo_ivy {
                 instant(() -> {
                     TurretConstants.offset = 5;
                     Shooter.rpmOffset = - 20;
-                    shooter.state =  Shooter.State.RUNNING;
-                    intakeTransfer.RampaSus();
-                    intakeTransfer.Off();
+                    paths_shooter.state =  Shooter.State.RUNNING;
+                    paths_intakeTransfer.RampaSus();
+                    paths_intakeTransfer.Off();
                 }),
                 waitMs(2000)
         );
@@ -123,11 +125,11 @@ public class A2_solo_ivy {
         return sequential(
                 waitMs(200),
                 instant(() -> {
-                    intakeTransfer.RampaSus();
-                    intakeTransfer.Shoot();
-                    shooter.state = Shooter.State.SHOOTING;
+                    paths_intakeTransfer.RampaSus();
+                    paths_intakeTransfer.Shoot();
+                    paths_shooter.state = Shooter.State.SHOOTING;
                 }),
-                waitUntil(() -> shooter.state != Shooter.State.SHOOTING)
+                waitUntil(() -> paths_shooter.state != Shooter.State.SHOOTING)
         );
     }
 
@@ -136,10 +138,10 @@ public class A2_solo_ivy {
     static Command collect(Path p, boolean flower, double wait){
         return sequential(
                 instant(() -> {
-                    intakeTransfer.Collect();
-                    if (flower)  intakeTransfer.RampaJos();
-                    else  intakeTransfer.RampaSus();
-                    follower.follow(p);
+                    paths_intakeTransfer.Collect();
+                    if (flower)  paths_intakeTransfer.RampaJos();
+                    else  paths_intakeTransfer.RampaSus();
+                    paths_follower.follow(p);
                 }),
                 waitMs(wait)
         );
@@ -148,15 +150,15 @@ public class A2_solo_ivy {
     static Command goTo(Path p){
         return sequential(
         instant(() -> {
-            follower.follow(p);
+            paths_follower.follow(p);
         }),
-                waitUntil(() -> !follower.following())
+                waitUntil(() -> !paths_follower.following())
         );
     }
 
 
 
-    public static Command buildAuto(){
+    public static Command autoUpdate(){
         return sequential(
                     init(),
                     shoot(),
