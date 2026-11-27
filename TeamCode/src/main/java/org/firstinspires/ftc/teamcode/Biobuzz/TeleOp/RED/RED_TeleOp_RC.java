@@ -80,13 +80,6 @@ public class RED_TeleOp_RC extends LinearOpMode {
         teleOp_Methods.robotState = TeleOp_Methods.RobotState.DEFAULT;
 
 
-        List<LynxModule> allHubs = hardwareMap.getAll(LynxModule.class);
-
-        for (LynxModule hub : allHubs) {
-            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
-        }
-
-
         while (opModeIsActive() && !isStopRequested()){
 
             previousG1.copy(currentG1);

@@ -6,7 +6,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Shooter.Shooter_Constants;
 import org.firstinspires.ftc.teamcode.Biobuzz.Useful.Globals;
 
 import dev.frozenmilk.dairy.cachinghardware.CachingServo;

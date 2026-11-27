@@ -15,7 +15,6 @@ import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Shooter.Shooter_Constants;
 import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Turret.Turret;
 import org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Turret.TurretConstants;
 
-
 @Configurable
 public class TeleOp_Methods {
     public RobotState robotState;
@@ -24,7 +23,6 @@ public class TeleOp_Methods {
     public IntakeTransfer M_intakeTransfer;
     public Shooter M_shooter;
     public Follower M_follower;
-
     public Pose M_startingPose;
 
     public TeleOp_Methods(IntakeTransfer intakeTransfer, Shooter shooter,
