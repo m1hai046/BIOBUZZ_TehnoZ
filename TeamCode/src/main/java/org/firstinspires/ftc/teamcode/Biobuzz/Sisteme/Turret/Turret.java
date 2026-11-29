@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Turret;
 
 import com.pedropathing.utils.Utils;
+import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
@@ -17,11 +18,13 @@ public class Turret {
     public static double shooterWorldX, shooterWorldY;
     public static double approachDeg, aimShift, aimX, aimY;
     public CachingServo servo_left, servo_right;
+    public static AnalogInput turretAnalog;
 
 
     public Turret(HardwareMap hardwareMap){
         servo_left = new CachingServo(hardwareMap.get(Servo.class, "Turela_left"));
         servo_right = new CachingServo(hardwareMap.get(Servo.class, "Turela_right"));
+        turretAnalog = hardwareMap.get(AnalogInput.class, "Turret_gate_analog");
     }
 
     public void update_turret(double x, double y, double heading){
@@ -129,6 +132,10 @@ public class Turret {
     public void moveTo(double x){
         servo_left.setPosition(x);
         servo_right.setPosition(x);
+    }
+
+    public static double getAnalogServoVolts(){
+        return turretAnalog.getVoltage();
     }
 
     private static void aimPointOffset(double sx, double sy){///  sx-shooterX   sy-shooterY

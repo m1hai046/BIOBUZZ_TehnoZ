@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Biobuzz.Sisteme.Shooter;
 
 import com.pedropathing.utils.Utils;
+import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -32,10 +33,12 @@ public class Shooter {
 
     public CachingDcMotorEx motor_shooter;
     public CachingServo gate, hood;
+    public AnalogInput gateAnalog;
 
     public Shooter(HardwareMap hardwareMap){
         motor_shooter = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class, "MSHT"));
         gate = new CachingServo(hardwareMap.get(Servo.class, "Gate"));
+        gateAnalog = hardwareMap.get(AnalogInput.class, "Servo_gate_analog");
         hood = new CachingServo(hardwareMap.get(Servo.class, "Reglaj"));
 
         motor_shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
@@ -275,6 +278,7 @@ public class Shooter {
     public double MSHT1getVelocity(){
         return motor_shooter.getVelocity();
     }
+    public double getAnalogServoVolts(){ return gateAnalog.getVoltage(); }
 
 
     public double optimalAngle(double dist) {

@@ -136,6 +136,7 @@ public class TeleOp_Methods {
         telemetry.addData(" goalX", Shooter.goalX);
         telemetry.addData(" goalY", Shooter.goalY);
         telemetry.addData(" voltaj_shooter", M_shooter.shooter_voltage.getVoltage());
+        telemetry.addData(" AnalogServoGateVolts", M_shooter.getAnalogServoVolts());
 
 
         if (robotState == TeleOp_Methods.RobotState.SHOOT)
@@ -147,6 +148,7 @@ public class TeleOp_Methods {
         telemetry.addData(" Rate", "%.1f°/s", Turret.target_angle);
         telemetry.addData(" goalX", Turret.goalX);
         telemetry.addData(" goalY", Turret.goalY);
+        telemetry.addData(" AnalogServoTurretVolts", Turret.getAnalogServoVolts());
 
 
         telemetry.addLine("-------- INTAKE/TRANSFER --------");
