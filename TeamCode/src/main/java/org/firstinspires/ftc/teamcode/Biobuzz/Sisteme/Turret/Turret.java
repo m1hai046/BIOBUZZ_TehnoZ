@@ -15,9 +15,6 @@ public class Turret {
     public static double target_angle, relative_angle, target_position;
     public static double goalX, goalY;
     public static double shooterWorldX, shooterWorldY;
-
-
-
     public static double approachDeg, aimShift, aimX, aimY;
     public CachingServo servo_left, servo_right;
 
@@ -25,7 +22,6 @@ public class Turret {
     public Turret(HardwareMap hardwareMap){
         servo_left = new CachingServo(hardwareMap.get(Servo.class, "Turela_left"));
         servo_right = new CachingServo(hardwareMap.get(Servo.class, "Turela_right"));
-        TurretConstants.offset = 0;
     }
 
     public void update_turret(double x, double y, double heading){
