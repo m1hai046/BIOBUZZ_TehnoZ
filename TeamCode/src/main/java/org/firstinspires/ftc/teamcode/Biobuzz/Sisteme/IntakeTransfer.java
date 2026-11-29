@@ -14,7 +14,7 @@ import dev.frozenmilk.dairy.cachinghardware.CachingServo;
 public class IntakeTransfer {
 
     public static CachingDcMotorEx motorIntake, motorTransfer;
-    public CachingServo rampaLeft;
+    public CachingServo rampa;
 
     public static double rampaSus = 0.1;
     public static double rampaJos = 0.98;
@@ -41,7 +41,7 @@ public class IntakeTransfer {
     public IntakeTransfer(HardwareMap hardwareMap){
         motorIntake = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class, "MINT"));
         motorTransfer = new CachingDcMotorEx(hardwareMap.get(DcMotorEx.class, "MTR"));
-        rampaLeft = new CachingServo(hardwareMap.get(Servo.class, "RampaLeft"));
+        rampa = new CachingServo(hardwareMap.get(Servo.class, "Rampa"));
 
         motorIntake.setDirection(CachingDcMotorEx.Direction.REVERSE);
         motorTransfer.setDirection(CachingDcMotorEx.Direction.FORWARD);
@@ -65,11 +65,11 @@ public class IntakeTransfer {
     }
 
     public void RampaSus(){
-        rampaLeft.setPosition(rampaSus);
+        rampa.setPosition(rampaSus);
         flower = false;
     }
     public void RampaJos(){
-        rampaLeft.setPosition(rampaJos);
+        rampa.setPosition(rampaJos);
         flower = true;
     }
 

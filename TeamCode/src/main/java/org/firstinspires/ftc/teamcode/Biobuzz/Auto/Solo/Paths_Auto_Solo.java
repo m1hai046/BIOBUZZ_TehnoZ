@@ -70,8 +70,8 @@ public class Paths_Auto_Solo {
         collectflower2p2 = poseFactory.of(11, 47, 180);
         shootflower2Start = poseFactory.of(11, 47, 180);
         shootflower2 = poseFactory.of(41.528, 15.8433, 120);
-        park = poseFactory.of(6.5669, 96.2308, 101.8859);
-        parkControl1 = poseFactory.of(20.364, 30.6789, 0);
+        park = poseFactory.of(11.9055, 91.4104, 91.0155);
+        parkControl1 = poseFactory.of(12.8914, 35.7911, 0);
     }
 
     public static Path collectgarden() {
@@ -99,13 +99,11 @@ public class Paths_Auto_Solo {
     }
 
     public static Path shootflower2() {
-        return Paths.curve(shootflower2Start, shootflower2Control1, shootflower2Control2, shootflower2).linear(shootflower2Start, shootflower2).with(Constants.foresightConfig.maxPathSpeed.at(0.9));
+        return Paths.line(shootflower2Start, shootflower2).linear(shootflower2Start, shootflower2);
     }
-
     public static Path park() {
-        return Paths.curve(shootflower2, parkControl1, park).tangent();
+        return Paths.curve(shootflower2, parkControl1, park).tangent().with(Constants.foresightConfig.maxPathSpeed.at(0.8));
     }
-
     public static void setPathState(int n){
          paths_pathTimer.reset();
         pathState = n;
@@ -196,6 +194,8 @@ public class Paths_Auto_Solo {
                      paths_intakeTransfer.RampaJos();
                      paths_intakeTransfer.Collect();
                      paths_follower.follow(collectflower2p2());
+                     TurretConstants.offset = 8;
+                    Shooter.rpmOffset = 0;
                     setPathState(7);
                 }
                 break;
